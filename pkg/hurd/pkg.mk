@@ -42,7 +42,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 endif
 
 ifeq ($(1),hurd-headers)
-$(call bg-pkg-getprop-raw,$(1),BDEPS) = mig
+$(call bg-pkg-getprop-raw,$(1),BDEPS) = host-mig
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = no_deps=t install-headers
 endif
 

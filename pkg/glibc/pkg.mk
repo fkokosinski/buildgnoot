@@ -25,7 +25,7 @@ $(call bg-pkg-getprop-raw,$(1),BDEPS) = \
 	host-binutils \
 	hurd-headers \
 	gnumach-headers \
-	mig
+	host-mig
 
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \

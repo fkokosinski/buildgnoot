@@ -14,18 +14,18 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-MIG_VERSION = cb48044b30fcfe10529ecc1129dd68e93ed73835
-MIG_URI = git://git.git.savannah.gnu.org/hurd/mig.git
+HOST_MIG_VERSION = cb48044b30fcfe10529ecc1129dd68e93ed73835
+HOST_MIG_URI = git://git.git.savannah.gnu.org/hurd/mig.git
 
-MIG_BDEPS = host-binutils host-gcc-stage-1 gnumach-headers
-MIG_AUTOTOOLS_RUN_AUTORECONF = yes
-MIG_AUTOTOOLS_CONFIGURE_FLAGS = \
+HOST_MIG_BDEPS = host-binutils host-gcc-stage-1 gnumach-headers
+HOST_MIG_AUTOTOOLS_RUN_AUTORECONF = yes
+HOST_MIG_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--target=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$(bg-pkg-install-path) \
 	TARGET_CPPFLAGS="-I$(bg-pkg-build-path)/include"
 
-MIG_AUTOTOOLS_BUILD_TARGETS = $(bg-empty)
-MIG_AUTOTOOLS_INSTALL_TARGETS = install
+HOST_MIG_AUTOTOOLS_BUILD_TARGETS = $(bg-empty)
+HOST_MIG_AUTOTOOLS_INSTALL_TARGETS = install
 
-$(eval $(call bg-fetch-git,mig))
-$(eval $(call bg-build-autotools,mig))
+$(eval $(call bg-fetch-git,host-mig))
+$(eval $(call bg-build-autotools,host-mig))

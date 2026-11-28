@@ -22,7 +22,7 @@ BG_TOOLCHAIN_BDEPS = \
 	host-pkg-config-lite \
 	gnumach-headers \
 	hurd-headers \
-	mig
+	host-mig
 
 bg-toolchain-download:
 	@:
