@@ -19,7 +19,7 @@ BG_TOOLCHAIN_BDEPS = \
 	$(call bg-kconfig-pkg,host-binutils) \
 	$(call bg-kconfig-pkg,host-gcc) \
 	$(call bg-kconfig-pkg,glibc) \
-	pkg-config-lite \
+	host-pkg-config-lite \
 	gnumach-headers \
 	hurd-headers \
 	mig
