@@ -16,10 +16,10 @@
 
 BG_TOOLCHAIN_VERSION = $(BG_VERSION_MAJOR).$(BG_VERSION_MINOR).$(BG_VERSION_PATCH)
 BG_TOOLCHAIN_BDEPS = \
+	$(call bg-kconfig-pkg,glibc) \
 	$(call bg-kconfig-pkg,host-binutils) \
 	$(call bg-kconfig-pkg,host-gcc) \
-	$(call bg-kconfig-pkg,glibc) \
-	host-pkg-config-lite \
+	$(call bg-kconfig-pkg,host-pkg-config-lite) \
 	gnumach-headers \
 	hurd-headers \
 	host-mig
