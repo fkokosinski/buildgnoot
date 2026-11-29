@@ -88,7 +88,7 @@ $(bg-pkg-build-path).stamp: $(bg-pkg-source-path).stamp $(foreach p,$(bg-pkg-bde
 
 	$(bg-pkg-env) $(bg-pkg-source-path)/configure $(bg-pkg-at-configure-flags)
 ifdef $(bg-pkg-at-build-targets-raw)
-	$(MAKE) -j $(shell nproc) $(bg-pkg-at-build-targets)
+	$(MAKE) -j $(shell nproc) $($(bg-pkg-at-build-targets-raw))
 endif
 	popd
 
