@@ -21,7 +21,7 @@ source .config
 
 image=$1
 rootfs=$2
-image_size="1G"
+image_size="${CONFIG_BG_IMAGE_SIZE}M"
 
 create_qemu_image() {
     qemu-img create -f raw "$image" "$image_size"

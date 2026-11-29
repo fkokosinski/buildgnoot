@@ -78,6 +78,12 @@ source "pkg/bg-rootfs/Kconfig"
 
 endmenu # "Target filesystem"
 
+menu "Image generation"
+
+source "pkg/bg-image/Kconfig"
+
+endmenu # "Image generation"
+
 menu "Packages"
 
 source "pkg/bash/Kconfig"
