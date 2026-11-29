@@ -19,6 +19,8 @@ config BG_TOOLCHAIN
 	default y
 	select PKG_HOST_BINUTILS
 	select PKG_HOST_GCC
+	select PKG_HOST_MIG
+	select PKG_HOST_PKG_CONFIG_LITE
 	select PKG_GLIBC
 	help
 	  Buildgnoot cross-compiler.

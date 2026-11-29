@@ -14,15 +14,6 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-config PKG_HOST_BINUTILS
-	bool "Binutils (host)"
-	default y
-	help
-	  GNU tools for manipulating binaries. This package is intended to run on host,
-	  and targets GNU.
-
-	  If unsure, say 'Y'.
-
 config PKG_BINUTILS
 	bool "Binutils"
 	help

@@ -14,14 +14,6 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-config PKG_GNUMACH_HEADERS
-	bool "GNU Mach headers (host)"
-	default y
-	help
-	  GNU Mach headers. Used by the cross-compiler.
-
-	  If unsure, say 'Y'.
-
 config PKG_GNUMACH
 	bool "GNU Mach"
 	default y
