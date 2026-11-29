@@ -16,8 +16,19 @@
 
 config PKG_HURD
 	bool "Hurd"
-	default y
+	depends on PKG_E2FSPROGS
 	depends on PKG_GNUMACH
+	depends on PKG_LIBACPICA
+	depends on PKG_LIBDAEMON
+	depends on PKG_LIBGCRYPT
+	depends on PKG_LIBGPG_ERROR
+	depends on PKG_LIBPARTED
+	depends on PKG_LIBPCIACCESS
+	depends on PKG_LIBXCRYPT
+	depends on PKG_NCURSES
+	depends on PKG_RUMPKERNEL
+	depends on PKG_ZLIB
+	default y
 	help
 	  GNU Hurd, a collection of servers that serve as a replacement for the Unix
 	  kernel.
