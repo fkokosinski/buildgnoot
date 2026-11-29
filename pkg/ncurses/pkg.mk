@@ -14,16 +14,22 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-NCURSES_VERSION = 6.4
-NCURSES_URI = $(CONFIG_BG_GNU_MIRROR)/gnu/ncurses/ncurses-$(NCURSES_VERSION).tar.gz
-NCURSES_SHA256 = 6931283d9ac87c5073f30b6290c4c75f21632bb4fc3603ac8100812bed248159
-NCURSES_ENV = $(bg-pkg-at-cross-env)
+define bg-pkg-ncurses
+$(call bg-pkg-getprop-raw,$(1),VERSION) = 6.4
+$(call bg-pkg-getprop-raw,$(1),URI) = $(CONFIG_BG_GNU_MIRROR)/gnu/ncurses/ncurses-$$($(call bg-pkg-getprop-raw,$(1),VERSION)).tar.gz
+$(call bg-pkg-getprop-raw,$(1),SHA256) = 6931283d9ac87c5073f30b6290c4c75f21632bb4fc3603ac8100812bed248159
+$$(eval $$(call bg-fetch-tarball,$(1)))
 
-NCURSES_AUTOTOOLS_CONFIGURE_FLAGS = \
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	LDFLAGS="-lpthread" \
 	CPPFLAGS="-P" \
 	CFLAGS="-std=gnu17" \
-	--prefix=$(bg-pkg-install-path) \
+	--prefix=$$(bg-pkg-install-path)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = $$(bg-empty)
+
+ifeq ($(1),ncurses)
+$(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--with-shared \
 	--with-debug \
@@ -35,11 +41,18 @@ NCURSES_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--disable-relink \
 	--with-versioned-syms \
 	--enable-widec
-NCURSES_AUTOTOOLS_BUILD_TARGETS = $(bg-empty)
-NCURSES_AUTOTOOLS_INSTALL_TARGETS = \
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INTALL_TARGETS) = \
 	TIC_PATH=$(shell command -v tic) \
 	install.libs \
 	install.includes
+endif
 
-$(eval $(call bg-fetch-tarball,ncurses))
-$(eval $(call bg-build-autotools,ncurses))
+ifeq ($(1),host-ncurses)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install
+endif
+
+$$(eval $$(call bg-build-autotools,$(1)))
+endef
+
+$(eval $(call bg-pkg-ncurses,ncurses))
+$(eval $(call bg-pkg-ncurses,host-ncurses))

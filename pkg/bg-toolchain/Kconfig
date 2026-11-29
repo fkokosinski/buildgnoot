@@ -21,6 +21,7 @@ config BG_TOOLCHAIN
 	select PKG_HOST_GCC
 	select PKG_HOST_MIG
 	select PKG_HOST_PKG_CONFIG_LITE
+	select PKG_HOST_NCURSES
 	select PKG_GLIBC
 	help
 	  Buildgnoot cross-compiler.

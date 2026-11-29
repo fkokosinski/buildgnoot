@@ -19,6 +19,7 @@ menu "Host packages"
 source "pkg/binutils/Kconfig.host"
 source "pkg/gcc/Kconfig.host"
 source "pkg/mig/Kconfig.host"
+source "pkg/ncurses/Kconfig.host"
 source "pkg/pkg-config-lite/Kconfig.host"
 
 endmenu # "Host packages"
