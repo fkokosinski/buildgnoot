@@ -16,7 +16,7 @@
 
 config PKG_SHADOW
 	bool "shadow"
-	depends on PKG_LIBXCRYPT
+	select PKG_LIBXCRYPT
 	default y
 	help
 	  Suite containing authentication-related tools such as passwd and su.

@@ -16,7 +16,7 @@
 
 config PKG_LIBACPICA
 	bool "libacpica"
-	depends on PKG_LIBPCIACCESS
+	select PKG_LIBPCIACCESS
 	default y
 	help
 	  ACPICA as a library.

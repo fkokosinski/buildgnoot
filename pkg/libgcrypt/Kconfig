@@ -16,7 +16,7 @@
 
 config PKG_LIBGCRYPT
 	bool "libgcrypt"
-	depends on PKG_LIBGPG_ERROR
+	select PKG_LIBGPG_ERROR
 	default y
 	help
 	  General-purpose cryptographic library.

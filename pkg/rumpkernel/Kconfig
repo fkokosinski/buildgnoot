@@ -16,7 +16,7 @@
 
 config PKG_RUMPKERNEL
 	bool "rumpkernel"
-	depends on PKG_LIBPCIACCESS
+	select PKG_LIBPCIACCESS
 	default y
 	help
 	  NetBSD's rumpkernel for the Hurd.

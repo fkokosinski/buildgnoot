@@ -16,7 +16,7 @@
 
 config PKG_LIBPARTED
 	bool "libparted"
-	depends on PKG_E2FSPROGS
+	select PKG_E2FSPROGS
 	default y
 	help
 	  Parted as a library.

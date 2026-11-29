@@ -16,7 +16,7 @@
 
 config PKG_LIBPCIACCESS
 	bool "libpciaccess"
-	depends on PKG_ZLIB
+	select PKG_ZLIB
 	default y
 	help
 	  Generic PCI access library.

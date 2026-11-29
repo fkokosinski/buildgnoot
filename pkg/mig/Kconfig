@@ -16,7 +16,7 @@
 
 config PKG_HOST_MIG
 	bool "mig (host)"
-	depends on PKG_HOST_BINUTILS
+	select PKG_HOST_BINUTILS
 	default y
 	help
 	  GNU Mach 3.0 interface generator (IDL compiler).
