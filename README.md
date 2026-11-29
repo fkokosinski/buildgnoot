@@ -19,7 +19,7 @@ echo 'use flake' > .envrc
 direnv allow
 
 # generate .config
-make alldefconfig
+make x86_64_gnu_minimal_defconfig
 
 # build buildgnoot cross-compiler
 # Note: depending on your hardware, this step could take around 20 minutes
