@@ -16,6 +16,7 @@
 
 config PKG_HOST_GCC
 	bool "GCC (host)"
+	depends on PKG_HOST_BINUTILS
 	default y
 	help
 	  GNU Compiler Collection. This package is intended to run on host,
