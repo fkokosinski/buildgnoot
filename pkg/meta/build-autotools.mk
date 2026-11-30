@@ -81,6 +81,7 @@ $(bg-pkg-build-path).stamp: $(bg-pkg-source-path).stamp $(foreach p,$(bg-pkg-bde
 	# note: use bg-pkg-install-path-deferred to not depend on alphabetical order of
 	# build dependencies
 	$(foreach p,$(bg-pkg-bdeps),rsync -av $$(call bg-pkg-install-path,$(p))/ .;)
+	$(foreach p,$(bg-pkg-bdeps),$$(if $$(call bg-pkg-overlay,$(p)),rsync -av $$(call bg-pkg-overlay,$(p))/ .;,))
 	export PATH="$$$$PATH:$$$$(realpath ./bin)"
 	export PKG_CONFIG_PATH="$$$$(realpath ./lib/pkgconfig)"
 	export LDFLAGS="-Wl,-rpath-link,$$$$(realpath ./lib) -L$$$$(realpath ./lib)"
