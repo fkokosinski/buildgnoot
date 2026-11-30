@@ -126,6 +126,10 @@ define bg-pkg-source-path
 $(BG_SOURCE_PATH)/$(1)-$(call bg-pkg-version,$(1))
 endef
 
+define bg-pkg-source-post-hook
+$(call bg-pkg-getprop,$(1),SOURCE_POST_HOOK)
+endef
+
 # bg-pkg-build-path - queries package build path
 #
 # Inputs:

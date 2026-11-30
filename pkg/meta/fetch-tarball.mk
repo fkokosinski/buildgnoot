@@ -50,6 +50,10 @@ $(bg-pkg-source-path).stamp: $(bg-tarball-download-path) | $(BG_SOURCE_PATH)
 		patch -p1 < $$$$patch
 	done
 	popd
+
+	pushd $(bg-pkg-source-path)
+	$(bg-pkg-source-post-hook)
+	popd
 	
 	touch $$@
 
