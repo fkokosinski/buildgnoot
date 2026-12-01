@@ -11,6 +11,6 @@ Description: ncurses 6.4 library
 Version: ${version}
 URL: https://invisible-island.net/ncurses
 Requires.private: 
-Libs:  -lncurses -ltinfo
+Libs:  -lncursesw -ltinfo
 Libs.private:  -ldl 
 Cflags:  -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=600

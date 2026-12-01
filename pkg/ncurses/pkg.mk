@@ -32,6 +32,8 @@ $(call bg-pkg-getprop-raw,$(1),OVERLAY) = $(abspath pkg/ncurses/overlay/)
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
+	--with-default-terminfo-dir=/share/terminfo \
+	--with-terminfo-dirs=/share/terminfo \
 	--with-shared \
 	--with-debug \
 	--without-ada \
@@ -44,12 +46,11 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--enable-widec
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = \
 	TIC_PATH=$(shell command -v tic) \
-	install.libs \
-	install.includes
+	install
 endif
 
 ifeq ($(1),host-ncurses)
-$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install.progs
 endif
 
 $$(eval $$(call bg-build-autotools,$(1)))
