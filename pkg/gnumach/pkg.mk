@@ -36,6 +36,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--exec-prefix=/tmp/throwitaway \
 	--enable-kdb \
 	--enable-kmsg \
+	--enable-ncpus=8 \
 	--disable-net-group \
 	--disable-pcmcia-group \
 	--disable-wireless-group
