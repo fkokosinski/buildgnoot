@@ -56,6 +56,17 @@ config BG_INSTALL_PATH
 
 endmenu # "Build paths"
 
+menu "Build system"
+
+config BG_BUILD_JOBS_LIMIT
+	int "Buildgnoot build jobs limit"
+	default 0
+	help
+	  The maximum number of jobs Buildgnoot can invoke at the same time. 0 means
+	  unlimited (defaults to nproc).
+
+endmenu # "Build system"
+
 menu "Mirrors"
 
 config BG_GNU_MIRROR

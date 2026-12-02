@@ -50,7 +50,7 @@ $(bg-pkg-build-path).stamp: $(bg-pkg-source-path).stamp $(foreach p,$(bg-pkg-bde
 	export LIBRARY_PATH=$$$$(realpath ./lib)
 
 ifdef $(bg-pkg-make-build-targets-raw)
-	$(bg-pkg-env) $(MAKE) -j $(shell nproc) $(bg-pkg-make-build-targets)
+	$(bg-pkg-env) $(MAKE) -j $(BG_BUILD_JOBS) $(bg-pkg-make-build-targets)
 endif
 	popd
 
@@ -64,7 +64,7 @@ $(bg-pkg-install-path).stamp: $(bg-pkg-build-path).stamp | $(BG_INSTALL_PATH)
 
 	pushd $(bg-pkg-build-path)
 	export PATH="$$$$PATH:$$$$(realpath ./bin)"
-	$(MAKE) -j $(shell nproc) $(bg-pkg-make-install-targets)
+	$(MAKE) -j $(BG_BUILD_JOBS) $(bg-pkg-make-install-targets)
 	popd
 
 	touch $$@

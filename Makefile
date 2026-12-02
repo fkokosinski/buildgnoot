@@ -29,6 +29,12 @@ bg-space := $(bg-empty) $(bg-empty)
 
 -include .config
 
+ifeq ($(CONFIG_BG_BUILD_JOBS_LIMIT),0)
+BG_BUILD_JOBS := $(shell nproc)
+else
+BG_BUILD_JOBS := $(CONFIG_BG_BUILD_JOBS_LIMIT)
+endif
+
 # note: keep these in order
 include buildgnoot/kconfig.mk
 include buildgnoot/paths.mk
