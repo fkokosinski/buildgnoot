@@ -18,6 +18,9 @@ being stable.
 echo 'use flake' > .envrc
 direnv allow
 
+# build buildgnoot make extensions
+make -C buildgnoot
+
 # generate .config
 make x86_64_gnu_minimal_defconfig
 

@@ -35,6 +35,8 @@ else
 BG_BUILD_JOBS := $(CONFIG_BG_BUILD_JOBS_LIMIT)
 endif
 
+-load buildgnoot/buildgnoot.so
+
 # note: keep these in order
 include buildgnoot/kconfig.mk
 include buildgnoot/paths.mk

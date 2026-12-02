@@ -14,16 +14,6 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# bg-pkg-fmtprop - formats a string to a property identifier
-#
-# Inputs:
-#  - $(1): property name
-#
-# Output: property identifier (make variable)
-define bg-pkg-fmtprop
-$(shell echo "$(1)" | tr '[:lower:]' '[:upper:]' | tr '-' '_')
-endef
-
 # bg-pkg-getprop - queries a package property
 #
 # Inputs:
@@ -32,7 +22,7 @@ endef
 # 
 # Output: evaluated property
 define bg-pkg-getprop
-$($(call bg-pkg-fmtprop,$(1)_$(2)))
+$($(bg-pkg-fmtprop $(1)_$(2)))
 endef
 
 # bg-pkg-getprop-raw - queries a package property; don't eval variable
@@ -43,7 +33,7 @@ endef
 # 
 # Output: property variable
 define bg-pkg-getprop-raw
-$(call bg-pkg-fmtprop,$(1)_$(2))
+$(bg-pkg-fmtprop $(1)_$(2))
 endef
 
 # bg-pkg-version - queries package version
