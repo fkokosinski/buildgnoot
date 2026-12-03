@@ -41,6 +41,8 @@ $(call bg-pkg-install-path,bg-rootfs).stamp: $(foreach p,$(BG_ROOTFS_BDEPS),$(ca
 
 	tic -x -o $(call bg-pkg-install-path,bg-rootfs)/share/terminfo $(call bg-pkg-source-path,ncurses)/misc/terminfo.src
 
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/tmp
+
 	touch $@
 
 bg-rootfs: bg-rootfs-install
