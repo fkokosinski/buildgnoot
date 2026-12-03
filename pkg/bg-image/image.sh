@@ -56,6 +56,7 @@ install_grub() {
     rmdir "$mnt_dir"
 }
 
+chown -R 0:0 "$rootfs"
 create_qemu_image
 part_qemu_image
 install_grub

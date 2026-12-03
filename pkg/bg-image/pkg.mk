@@ -29,7 +29,7 @@ bg-image-build:
 bg-image-install: $(call bg-pkg-install-path,bg-image).img
 
 $(call bg-pkg-install-path,bg-image).img: $(foreach p,$(BG_IMAGE_BDEPS),$(call bg-pkg-deferred-install-path,$(p)).stamp) | $(BG_INSTALL_PATH)
-	./pkg/bg-image/image.sh $@ $(call bg-pkg-install-path,bg-rootfs)
+	fakeroot ./pkg/bg-image/image.sh $@ $(call bg-pkg-install-path,bg-rootfs)
 
 bg-image: bg-image-install
 
