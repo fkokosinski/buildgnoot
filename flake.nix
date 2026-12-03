@@ -81,7 +81,7 @@
         hardeningDisable = [ "all" ];
 
         shellHook = ''
-          export PATH="$(pwd)/.install/bg-toolchain-0.1.0/x86_64-gnu/bin:$PATH"
+          export PATH="$(pwd)/.install/bg-toolchain-$(make bg-version)/x86_64-gnu/bin:$PATH"
         '';
       };
     };
