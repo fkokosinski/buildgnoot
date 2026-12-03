@@ -34,6 +34,9 @@ case $filename in
     *.tar.bz2)
         echo "tar.bz2"
         ;;
+    *.tar.lz)
+        echo "tar.lz"
+        ;;
     *)
         echo "$0: couldn't determine extension for $filename!"
         exit 1

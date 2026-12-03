@@ -64,6 +64,7 @@
           kconfig-frontends
           libmpc
           libtool
+          lzip
           meson
           mpfr.dev
           ncurses
