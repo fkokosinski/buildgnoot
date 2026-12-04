@@ -21,6 +21,9 @@ GAWK_ENV = $(bg-pkg-at-cross-env)
 
 GAWK_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
+	--libexecdir=$(bg-pkg-install-path)/usr/libexec \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--disable-nls
 GAWK_AUTOTOOLS_BUILD_TARGETS = $(bg-space)
