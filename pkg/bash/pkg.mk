@@ -22,6 +22,8 @@ BASH_ENV = $(bg-pkg-at-cross-env)
 BASH_AUTOTOOLS_CONFIGURE_FLAGS = \
 	CFLAGs="-fcommon" \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--without-bash-malloc \
 	ac_cv_func_mmap_fixed_mapped=yes \
