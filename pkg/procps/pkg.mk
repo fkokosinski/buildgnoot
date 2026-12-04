@@ -28,6 +28,8 @@ PROCPS_AUTOTOOLS_CONFIGURE_FLAGS = \
 	CFLAGS="-Wno-discarded-qualifiers -I$(bg-pkg-build-path)/include" \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--disable-watch8bit \
 	--disable-nls \
 	--disable-modern-top \
