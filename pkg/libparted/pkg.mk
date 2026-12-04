@@ -27,6 +27,8 @@ LIBPARTED_AUTOTOOLS_CONFIGURE_FLAGS = \
 	CPPFLAGS="-I$(bg-pkg-build-path)/include -DUUID_STR_LEN=37" \
 	LIBS="-luuid" \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--disable-device-mapper \
 	--disable-nls \
