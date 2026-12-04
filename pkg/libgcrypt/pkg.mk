@@ -22,6 +22,8 @@ LIBGCRYPT_BDEPS = libgpg-error
 
 LIBGCRYPT_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--disable-padlock-support \
 	--with-gpg-error-prefix=$(bg-pkg-install-path) \
