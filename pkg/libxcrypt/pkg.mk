@@ -22,6 +22,8 @@ LIBXCRYPT_AUTOTOOLS_CONFIGURE_FLAGS = \
 	CFLAGS=-Wno-error=discarded-qualifiers \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--enable-hashes=strong,glibc \
 	--enable-obsolete-api=no \
 	--disable-failure-tokens
