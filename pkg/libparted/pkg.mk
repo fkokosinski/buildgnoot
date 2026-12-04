@@ -24,7 +24,7 @@ LIBPARTED_BDEPS = \
 	hurd-stage-1
 
 LIBPARTED_AUTOTOOLS_CONFIGURE_FLAGS = \
-	CPPFLAGS="-I$(bg-pkg-build-path)/include -DUUID_STR_LEN=37" \
+	CPPFLAGS="-I$(bg-pkg-build-path)/usr/include -DUUID_STR_LEN=37" \
 	LIBS="-luuid" \
 	--prefix=$(bg-pkg-install-path) \
 	--includedir=$(bg-pkg-install-path)/usr/include \

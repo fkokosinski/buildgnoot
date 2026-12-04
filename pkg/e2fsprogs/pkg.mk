@@ -21,6 +21,9 @@ E2FSPROGS_ENV = $(bg-pkg-at-cross-env)
 
 E2FSPROGS_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
+	--libexecdir=$(bg-pkg-install-path)/usr/libexec \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--enable-elf-shlibs \
 	--enable-libblkid \
