@@ -41,8 +41,25 @@ $(call bg-pkg-install-path,bg-rootfs).stamp: $(foreach p,$(BG_ROOTFS_BDEPS),$(ca
 
 	tic -x -o $(call bg-pkg-install-path,bg-rootfs)/share/terminfo $(call bg-pkg-source-path,ncurses)/misc/terminfo.src
 
+	# FHS 3.0
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/bin
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/boot
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/dev
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/etc
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/home
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/lib
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/media
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/mnt
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/opt
 	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/root
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/sbin
 	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/tmp
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr/bin
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr/lib
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr/local
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr/sbin
+	mkdir -p $(call bg-pkg-install-path,bg-rootfs)/usr/share
 
 	touch $@
 
