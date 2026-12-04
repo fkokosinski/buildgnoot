@@ -19,7 +19,11 @@ ZLIB_URI = https://zlib.net/zlib-$(ZLIB_VERSION).tar.gz
 ZLIB_SHA256 = 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
 ZLIB_ENV = $(bg-pkg-at-cross-env)
 
-ZLIB_AUTOTOOLS_CONFIGURE_FLAGS = --prefix=$(bg-pkg-install-path)
+ZLIB_AUTOTOOLS_CONFIGURE_FLAGS = \
+	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--mandir=$(bg-pkg-install-path)/usr/share
+
 ZLIB_AUTOTOOLS_BUILD_TARGETS = $(bg-space)
 ZLIB_AUTOTOOLS_INSTALL_TARGETS = install
 
