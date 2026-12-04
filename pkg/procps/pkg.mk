@@ -25,7 +25,7 @@ PROCPS_SOURCE_POST_HOOK = ./autogen.sh
 
 PROCPS_AUTOTOOLS_RUN_AUTORECONF = yes
 PROCPS_AUTOTOOLS_CONFIGURE_FLAGS = \
-	CFLAGS="-Wno-discarded-qualifiers -I$(bg-pkg-build-path)/include" \
+	CFLAGS="-Wno-discarded-qualifiers -I$(bg-pkg-build-path)/usr/include" \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$(bg-pkg-install-path) \
 	--includedir=$(bg-pkg-install-path)/usr/include \

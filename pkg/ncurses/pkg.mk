@@ -32,8 +32,9 @@ $(call bg-pkg-getprop-raw,$(1),OVERLAY) = $(abspath pkg/ncurses/overlay/)
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
-	--with-default-terminfo-dir=/share/terminfo \
-	--with-terminfo-dirs=/share/terminfo \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
+	--with-default-terminfo-dir=/usr/share/terminfo \
 	--with-shared \
 	--with-debug \
 	--without-ada \
