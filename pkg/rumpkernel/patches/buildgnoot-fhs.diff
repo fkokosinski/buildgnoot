@@ -1,0 +1,13 @@
+diff --git a/pci-userspace/src-gnu/Makefile.inc b/pci-userspace/src-gnu/Makefile.inc
+index a1bfc33ea..3345e07c7 100644
+--- a/pci-userspace/src-gnu/Makefile.inc
++++ b/pci-userspace/src-gnu/Makefile.inc
+@@ -4,7 +4,7 @@ PCIDIR:=	${.PARSEDIR}
+ .PATH:		${PCIDIR}
+ 
+ RUMPCOMP_USER_SRCS=	pci_user-gnu.c gnumachUser.c mach_debugUser.c
+-RUMPCOMP_USER_CPPFLAGS+=-I${PCIDIR} -I${DESTDIR}/usr/include
++RUMPCOMP_USER_CPPFLAGS+=-I${PCIDIR} -I${DESTDIR}/usr/include -I${TOPRUMP}/../../../../usr/include
+ RUMPCOMP_CPPFLAGS+=	-I${PCIDIR} -I${DESTDIR}/usr/include
+ CPPFLAGS+=		-I${PCIDIR}
+ LDFLAGS+= -lmachuser -lirqhelp -Wl,--no-as-needed -lpciaccess -Wl,--as-needed

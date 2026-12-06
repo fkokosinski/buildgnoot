@@ -38,6 +38,8 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += --prefix=/
 else
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--prefix=$$(bg-pkg-install-path) \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
 	--without-parted
 endif
 

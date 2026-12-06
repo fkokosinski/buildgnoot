@@ -23,7 +23,7 @@ LIBPCIACCESS_BDEPS = zlib
 
 LIBPCIACCESS_MESON_SETUP_FLAGS = \
 	--prefix=$(bg-pkg-install-path) \
-	--includedir=$(call bg-pkg-install-path,bg-toolchain)/$(CONFIG_BG_TOOLCHAIN_TARGET)/include \
+	--includedir=$(bg-pkg-install-path)/usr/include \
 	--default-library=both \
 	--cross-file=$(abspath pkg/meta/meson/$(CONFIG_BG_TOOLCHAIN_TARGET))-cross-file.txt
 

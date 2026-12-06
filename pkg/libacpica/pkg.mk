@@ -22,6 +22,7 @@ LIBACPICA_BDEPS = libirqhelp libpciaccess
 
 LIBACPICA_MAKE_BUILD_TARGETS = \
 	PREFIX=$(bg-pkg-install-path) \
+	CFLAGS="-g -O2 -Wall -D__KERNEL__ -std=gnu99 -fgnu89-inline -fno-strict-aliasing -fPIC -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -I./drivers/acpi/acpica -I./include -I./include/acpi/platform -I ./usr/include" \
 	all
 
 LIBACPICA_MAKE_INSTALL_TARGETS = \

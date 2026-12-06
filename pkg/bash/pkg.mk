@@ -20,7 +20,7 @@ BASH_SHA256 = 0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba
 BASH_ENV = $(bg-pkg-at-cross-env)
 
 BASH_AUTOTOOLS_CONFIGURE_FLAGS = \
-	CFLAGs="-fcommon" \
+	CFLAGS="-fcommon -I$(bg-pkg-build-path)/usr/include" \
 	--prefix=$(bg-pkg-install-path) \
 	--includedir=$(bg-pkg-install-path)/usr/include \
 	--datarootdir=$(bg-pkg-install-path)/usr/share \

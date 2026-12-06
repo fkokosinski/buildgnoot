@@ -28,6 +28,9 @@ endif
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	--target=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$$(bg-pkg-install-path) \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
+	--libexecdir=$$(bg-pkg-install-path)/usr/libexec \
 	--with-sysroot=$(call bg-pkg-install-path,bg-toolchain)/$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--disable-bootstrap \
 	--disable-libgomp \
@@ -56,7 +59,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	LDFLAGS= \
 	LDFLAGS_FOR_TARGET="-Wl,-rpath-link,$(bg-pkg-build-path)/lib" \
 	--with-build-sysroot=$$(bg-pkg-build-path) \
-	--with-native-system-header-dir=/include \
+	--with-native-system-header-dir=/usr/include \
 	--enable-languages=c,c++ \
 	--enable-shared \
 	--enable-static \

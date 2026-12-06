@@ -23,6 +23,8 @@ $$(eval $$(call bg-fetch-tarball,$(1)))
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	--target=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$$(bg-pkg-install-path) \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
 	--with-sysroot=$(call bg-pkg-install-path,bg-toolchain)/$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--disable-static \
 	--disable-multilib \
@@ -30,10 +32,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 
 ifeq ($(1),binutils)
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
-$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
-	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
-	--includedir=$$(bg-pkg-install-path)/usr/include \
-	--datarootdir=$$(bg-pkg-install-path)/usr/share
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += --host=$(CONFIG_BG_TOOLCHAIN_TARGET)
 endif
 
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = $$(bg-space)

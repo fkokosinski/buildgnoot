@@ -23,6 +23,8 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_RUN_AUTORECONF) = yes
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	--target=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$$(bg-pkg-install-path) \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
 	--disable-user32
 
 ifeq ($(1),gnumach-headers)

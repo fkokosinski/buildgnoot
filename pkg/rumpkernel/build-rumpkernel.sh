@@ -54,6 +54,7 @@ popd
 
 buildrump_cppflags=(
   -I${build_path}/buildrump.sh/src/obj/destdir.${nbarch}/usr/include
+  -I${build_path}/usr/include
 
   -D_FILE_OFFSET_BITS=64
   -DRUMP_REGISTER_T=int
@@ -124,7 +125,7 @@ pushd ${build_path}/buildrump.sh/src/lib/librumpuser
   ${NBMAKE} \
     RUMPRUN=true \
     MIG=${MIG} \
-    CFLAGS="-I${build_path}/buildrump.sh/src/obj${build_path}/buildrump.sh/src/destdir.amd64/usr/include" \
+    CFLAGS="-I${build_path}/usr/include -I${build_path}/buildrump.sh/src/obj${build_path}/buildrump.sh/src/destdir.amd64/usr/include" \
     -j $(nproc) \
     dependall
 popd

@@ -32,3 +32,4 @@ hci_shared_intr
 nonstring
 dma_bounce_buffers.diff
 nvme-ld.diff
+buildgnoot-fhs.diff

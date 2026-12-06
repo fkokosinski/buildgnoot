@@ -28,17 +28,24 @@ $(call bg-pkg-getprop-raw,$(1),BDEPS) = \
 	host-mig
 
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
+	CFLAGS="-I$$(bg-pkg-build-path)/usr/include" \
+	CPPFLAGS="-I$$(bg-pkg-build-path)/usr/include" \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
-	--prefix= \
+	--prefix=/ \
+	--includedir=/usr/include \
+	--datarootdir=/usr/share \
+	--libexecdir=/usr/libexec \
 	--disable-nscd \
 	--disable-profile \
 	--enable-add-ons=libpthread \
 	--enable-obsolete-rpc \
-	--with-headers=$$(bg-pkg-build-path)/include
+	--with-headers=$$(bg-pkg-build-path)/usr/include
 
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = $$(bg-space)
-$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install_root=$$(bg-pkg-install-path) install
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = \
+	DESTDIR=$$(bg-pkg-install-path) \
+	install
 
 ifeq ($(1),glibc-stage-1)
 $(call bg-pkg-getprop-raw,$(1),BDEPS) += host-gcc-stage-1
@@ -47,6 +54,7 @@ endif
 
 ifeq ($(1),glibc)
 $(call bg-pkg-getprop-raw,$(1),BDEPS) += host-gcc
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += libc_cv_ctors_header=yes
 endif
 
 $$(eval $$(call bg-build-autotools,$(1)))

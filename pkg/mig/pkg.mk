@@ -22,7 +22,10 @@ HOST_MIG_AUTOTOOLS_RUN_AUTORECONF = yes
 HOST_MIG_AUTOTOOLS_CONFIGURE_FLAGS = \
 	--target=$(CONFIG_BG_TOOLCHAIN_TARGET) \
 	--prefix=$(bg-pkg-install-path) \
-	TARGET_CPPFLAGS="-I$(bg-pkg-build-path)/include"
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
+	--libexecdir=$(bg-pkg-install-path)/usr/libexec \
+	TARGET_CPPFLAGS="-I$(bg-pkg-build-path)/usr/include"
 
 HOST_MIG_AUTOTOOLS_BUILD_TARGETS = $(bg-empty)
 HOST_MIG_AUTOTOOLS_INSTALL_TARGETS = install
