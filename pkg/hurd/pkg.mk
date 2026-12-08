@@ -34,12 +34,17 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 
 # custom package configuration options
 ifeq ($(1),hurd)
-$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += --prefix=/
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
+	--prefix=/ \
+	--includedir=/usr/include \
+	--datarootdir=/usr/share \
+	--libexecdir=/usr/libexec
 else
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--prefix=$$(bg-pkg-install-path) \
 	--includedir=$$(bg-pkg-install-path)/usr/include \
 	--datarootdir=$$(bg-pkg-install-path)/usr/share \
+	--libexecdir=$$(bg-pkg-install-path)/usr/libexec \
 	--without-parted
 endif
 
