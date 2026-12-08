@@ -1,0 +1,17 @@
+diff --git a/Makefile b/Makefile
+index e9c2828..aff1bb2 100644
+--- a/Makefile
++++ b/Makefile
+@@ -211,9 +211,9 @@ clean:
+ 	rm -f *.o $(BASE)/*.o libacpica.a libacpica.so*
+ 
+ install:
+-	install -d $(DESTDIR)$(PREFIX)/include/acpi/platform
+-	install -t $(DESTDIR)$(PREFIX)/include/acpi/platform include/acpi/platform/*.h
+-	install -t $(DESTDIR)$(PREFIX)/include/acpi include/acpi/*.h
++	install -d $(DESTDIR)$(PREFIX)/usr/include/acpi/platform
++	install -t $(DESTDIR)$(PREFIX)/usr/include/acpi/platform include/acpi/platform/*.h
++	install -t $(DESTDIR)$(PREFIX)/usr/include/acpi include/acpi/*.h
+ 	install -d $(DESTDIR)$(libdir)
+ 	install libacpica.a $(DESTDIR)$(libdir)
+ 	install libacpica.so.0 $(DESTDIR)$(libdir)
