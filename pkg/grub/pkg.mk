@@ -22,6 +22,8 @@ GRUB_ENV = $(bg-pkg-at-cross-env)
 
 GRUB_AUTOTOOLS_CONFIGURE_FLAGS = \
        --prefix=$(bg-pkg-install-path) \
+       --includedir=$(bg-pkg-install-path)/usr/include \
+       --datarootdir=$(bg-pkg-install-path)/usr/share \
        --host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
        --disable-efiemu \
        --disable-werror \
