@@ -35,7 +35,7 @@ ifeq ($(1),gnumach)
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	LDFLAGS= \
-	--exec-prefix=/tmp/throwitaway \
+	--prefix=$$(bg-pkg-install-path) \
 	--enable-kdb \
 	--enable-kmsg \
 	--enable-ncpus=8 \
@@ -48,10 +48,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = \
 	gnumach \
 	gnumach.msgids
 
-$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = \
-	DESTDIR=$$(bg-pkg-install-path) \
-	exec_bootdir=/boot \
-	install
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install
 endif
 
 $$(eval $$(call bg-build-autotools,$(1)))
