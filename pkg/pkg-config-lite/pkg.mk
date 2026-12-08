@@ -21,6 +21,8 @@ HOST_PKG_CONFIG_LITE_SHA256 = 21b76ec4e115ee30f9b3077a2506e48e8b837332ed4d30c977
 HOST_PKG_CONFIG_LITE_AUTOTOOLS_CONFIGURE_FLAGS = \
 	CFLAGS="-std=gnu17" \
 	--prefix=$(bg-pkg-install-path) \
+	--includedir=$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$(bg-pkg-install-path)/usr/share \
 	--disable-host-tool
 
 HOST_PKG_CONFIG_LITE_AUTOTOOLS_BUILD_TARGETS = $(bg-space)
