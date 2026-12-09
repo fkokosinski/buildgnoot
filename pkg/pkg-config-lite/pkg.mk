@@ -14,19 +14,31 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-HOST_PKG_CONFIG_LITE_VERSION = 0.28-1
-HOST_PKG_CONFIG_LITE_URI = https://downloads.sourceforge.net/project/pkgconfiglite/$(HOST_PKG_CONFIG_LITE_VERSION)/pkg-config-lite-$(HOST_PKG_CONFIG_LITE_VERSION).tar.gz
-HOST_PKG_CONFIG_LITE_SHA256 = 21b76ec4e115ee30f9b3077a2506e48e8b837332ed4d30c9776502e69c6a29e5
+define bg-pkg-pkg-config-lite
+$(call bg-pkg-getprop-raw,$(1),VERSION) = 0.28-1
+$(call bg-pkg-getprop-raw,$(1),URI) = https://downloads.sourceforge.net/project/pkgconfiglite/$$($(call bg-pkg-getprop-raw,$(1),VERSION))/pkg-config-lite-$$($(call bg-pkg-getprop-raw,$(1),VERSION)).tar.gz
+$(call bg-pkg-getprop-raw,$(1),SHA256) = 21b76ec4e115ee30f9b3077a2506e48e8b837332ed4d30c9776502e69c6a29e5
+$$(eval $$(call bg-fetch-tarball,$(1)))
 
-HOST_PKG_CONFIG_LITE_AUTOTOOLS_CONFIGURE_FLAGS = \
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	CFLAGS="-std=gnu17" \
-	--prefix=$(bg-pkg-install-path) \
-	--includedir=$(bg-pkg-install-path)/usr/include \
-	--datarootdir=$(bg-pkg-install-path)/usr/share \
-	--disable-host-tool
+	--prefix=$$(bg-pkg-install-path) \
+	--includedir=$$(bg-pkg-install-path)/usr/include \
+	--datarootdir=$$(bg-pkg-install-path)/usr/share \
 
-HOST_PKG_CONFIG_LITE_AUTOTOOLS_BUILD_TARGETS = $(bg-space)
-HOST_PKG_CONFIG_LITE_AUTOTOOLS_INSTALL_TARGETS = install
+ifeq ($(1),host-pkg-config-lite)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += --disable-host-tool
+endif
 
-$(eval $(call bg-fetch-tarball,host-pkg-config-lite))
-$(eval $(call bg-build-autotools,host-pkg-config-lite))
+ifeq ($(1),pkg-config-lite)
+$(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += --host=$(CONFIG_BG_TOOLCHAIN_TARGET)
+endif
+
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = $$(bg-space)
+$(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = install
+$$(eval $$(call bg-build-autotools,$(1)))
+endef
+
+$(eval $(call bg-pkg-pkg-config-lite,host-pkg-config-lite))
+$(eval $(call bg-pkg-pkg-config-lite,pkg-config-lite))
