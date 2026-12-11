@@ -1,5 +1,11 @@
 # Change Log
 
+## [Unreleased] - yyyy-mm-dd
+
+### Changed
+
+- `ncurses`: pkg-config files are no longer provided by an overlay
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

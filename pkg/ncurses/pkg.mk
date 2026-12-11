@@ -28,7 +28,6 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_BUILD_TARGETS) = $$(bg-empty)
 
 ifeq ($(1),ncurses)
-$(call bg-pkg-getprop-raw,$(1),OVERLAY) = $(abspath pkg/ncurses/overlay/)
 $(call bg-pkg-getprop-raw,$(1),ENV) = $(bg-pkg-at-cross-env)
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
@@ -44,6 +43,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) += \
 	--disable-stripping \
 	--disable-relink \
 	--with-versioned-syms \
+	--enable-pc-files \
 	--enable-widec
 $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_INSTALL_TARGETS) = \
 	TIC_PATH=$(shell command -v tic) \
