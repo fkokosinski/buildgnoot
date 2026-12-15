@@ -31,10 +31,7 @@ $(call bg-pkg-getprop-raw,$(1),AUTOTOOLS_CONFIGURE_FLAGS) = \
 	CFLAGS="-I$$(bg-pkg-build-path)/usr/include" \
 	CPPFLAGS="-I$$(bg-pkg-build-path)/usr/include" \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET) \
-	--prefix=/ \
-	--includedir=/usr/include \
-	--datarootdir=/usr/share \
-	--libexecdir=/usr/libexec \
+	--prefix=/usr \
 	--disable-nscd \
 	--disable-profile \
 	--enable-add-ons=libpthread \

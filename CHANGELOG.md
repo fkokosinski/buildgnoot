@@ -5,6 +5,7 @@
 ### Changed
 
 - `ncurses`: pkg-config files are no longer provided by an overlay
+- `file`: no longer requires setting `MAGIC` manually
 
 ## [0.2.0] - 2026-12-11
 

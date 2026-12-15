@@ -101,7 +101,7 @@ buildrump_args=(
 
   -V CPPFLAGS="${buildrump_cppflags[*]}"
   -V CWARNFLAGS="${buildrump_warnflags[*]}"
-  -V TARGET_LDADD="-Wl,--sysroot=${sysroot} -B${sysroot}/lib -B${build_path}/lib -L${build_path}/lib"
+  -V TARGET_LDADD="-Wl,--sysroot=${sysroot} -B${sysroot}/usr/lib -B${build_path}/lib -L${build_path}/lib"
 
   -V _GCC_CRTENDS="" -V _GCC_CRTEND=""
   -V _GCC_CRTBEGINS="" -V _GCC_CRTBEGIN=""
