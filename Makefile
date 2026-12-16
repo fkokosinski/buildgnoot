@@ -44,6 +44,7 @@ endif
 include buildgnoot/kconfig.mk
 include buildgnoot/paths.mk
 include buildgnoot/pkgs.mk
+include buildgnoot/qemu.mk
 
 clean:
 	@rm -rf .config

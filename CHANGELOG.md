@@ -2,6 +2,14 @@
 
 ## [Unreleased] - yyyy-mm-dd
 
+### Added
+
+- `run` Makefile target
+- Kconfig options:
+  * `CONFIG_BG_EMU_QEMU_MACHINE`
+  * `CONFIG_BG_EMU_MEM_SIZE`
+  * `CONFIG_BG_EMU_NUM_CORES`
+
 ### Changed
 
 - `ncurses`: pkg-config files are no longer provided by an overlay

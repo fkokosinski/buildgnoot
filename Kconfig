@@ -97,3 +97,25 @@ endmenu # "Image generation"
 
 source "pkg/Kconfig.host"
 source "pkg/Kconfig.target"
+
+menu "Emulation"
+
+config BG_EMU_MEM_SIZE
+	int "Virtual machine memory size"
+	default 2
+	help
+	  QEMU virtual machine memory size in GiB.
+
+config BG_EMU_QEMU_MACHINE
+	string "QEMU machine chipset"
+	default "q35"
+	help
+	  QEMU virtual machine chipset.
+
+config BG_EMU_NUM_CORES
+	int "Virtual machine cores"
+	default 4
+	help
+	  The number of cores assigned to the virtual machine.
+
+endmenu # "Emulation"
