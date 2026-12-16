@@ -20,13 +20,10 @@ FLEX_SHA256 = c4c3c44ba8b8688b5004224a4667ba86a5a896b513ed67559bc63f474e58f261
 FLEX_ENV = $(bg-pkg-at-cross-env)
 
 FLEX_AUTOTOOLS_CONFIGURE_FLAGS = \
-	--prefix=$(bg-pkg-install-path) \
-	--includedir=$(bg-pkg-install-path)/usr/include \
-	--datarootdir=$(bg-pkg-install-path)/usr/share \
-	--libexecdir=$(bg-pkg-install-path)/usr/libexec \
+	--prefix=/usr \
 	--host=$(CONFIG_BG_TOOLCHAIN_TARGET)
 FLEX_AUTOTOOLS_BUILD_TARGETS = $(bg-space)
-FLEX_AUTOTOOLS_INSTALL_TARGETS = install
+FLEX_AUTOTOOLS_INSTALL_TARGETS = DESTDIR=$(bg-pkg-install-path) install
 
 $(eval $(call bg-fetch-tarball,flex))
 $(eval $(call bg-build-autotools,flex))
